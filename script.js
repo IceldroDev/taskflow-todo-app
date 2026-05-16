@@ -94,3 +94,32 @@ function updateCounter() {
 
     taskCounter.textContent = `${activeTasks.length} tasks left`;
 }
+
+filterButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        filterButtons.forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        currentFilter = button.dataset.filter;
+
+        renderTasks();
+    });
+});
+
+function getFilteredTasks() {
+    if (currentFilter === "active") {
+        return tasks.filter(function(task) {
+            return !task.completed;
+        });
+    }
+
+    if (currentFilter === "completed") {
+        return tasks.filter(function(task) {
+            return task.completed;
+        });
+    }
+
+    return tasks;
+}
