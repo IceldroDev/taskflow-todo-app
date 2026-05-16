@@ -27,6 +27,7 @@ taskForm.addEventListener("submit", function(event) {
     tasks.push(newTask);
     taskInput.value = "";
 
+    saveTasks();
     renderTasks();
 });
 
@@ -76,6 +77,7 @@ function toggleTask(taskId) {
         return task;
     });
 
+    saveTasks();
     renderTasks();
 }
 
@@ -84,6 +86,7 @@ function deleteTask(taskId) {
         return task.id !== taskId;
     });
 
+    saveTasks();
     renderTasks();
 }
 
@@ -123,3 +126,28 @@ function getFilteredTasks() {
 
     return tasks;
 }
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function loadTasks() {
+    const savedTasks = localStorage.getItem("tasks");
+
+    if (savedTasks) {
+        tasks = JSON.parse(savedTasks);
+    }
+
+    renderTasks();
+}
+
+clearCompletedBtn.addEventListener("click", function() {
+    tasks = tasks.filter(function(task) {
+        return !task.completed;
+    });
+
+    saveTasks();
+    renderTasks();
+});
+
+loadTasks();
