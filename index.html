@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+        <section class="todo-card">
+            <header class="app-header">
+                <h1>TaskFlow</h1>
+                <p>A simple task manager built with HTML, CSS and JavaScript.</p>
+            </header>
+
+            <form id="task-form" class="task-form">
+                <input 
+                    type="text" 
+                    id="task-input" 
+                    placeholder="Add a new task..."
+                    autocomplete="off"
+                >
+                <button type="submit">Add Task</button>
+            </form>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <ul id="task-list" class="task-list"></ul>
+
+            <footer class="app-footer">
+                <p id="task-counter">0 tasks left</p>
+                <button id="clear-completed">Clear Completed</button>
+            </footer>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
